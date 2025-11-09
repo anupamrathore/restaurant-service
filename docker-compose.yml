@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  restaurant-db:
+    image: postgres:16
+    container_name: restaurant_db_container
+    environment:
+      POSTGRES_DB: restaurant_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: yourpassword
+    ports:
+      - "5434:5432"   # different from customer service DB
+    volumes:
+      - restaurant-db-data:/var/lib/postgresql/data
+
+volumes:
+  restaurant-db-data:
